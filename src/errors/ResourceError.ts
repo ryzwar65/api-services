@@ -21,6 +21,34 @@ export const StaffAlreadyExistsError = () => {
 };
 
 /**
+ * Attendace-Related Errors
+ */
+
+export const AttendanceInAlreadyExistsError = () => {
+  throw new ApiError(
+    HttpStatus.CONFLICT,
+    'Attendance already exists',
+    'Staff has Already Checked in today',
+  );
+};
+
+export const AttendanceOutAlreadyExistsError = () => {
+  throw new ApiError(
+    HttpStatus.CONFLICT,
+    'Attendance already exists',
+    'Staff has Already Checked out today',
+  );
+};
+
+export const NoAttendanceFoundError = () => {
+  throw new ApiError(
+    HttpStatus.NOT_FOUND,
+    'Attendance not found',
+    'Attendance with the specified ID is not found',
+  );
+};
+
+/**
  * Auth-Related Errors
  */
 

@@ -51,6 +51,7 @@ export class DatabaseConfigService {
       username: this.getString('DB_USERNAME'),
       password: this.getString('DB_PASSWORD'),
       database: this.getString('DB_NAME'),
+      ssl: this.getBoolean('DB_SSL'),
       migrationsRun: true,
       synchronize: true,
       logging: this.getBoolean('ENABLE_ORM_LOGS'),

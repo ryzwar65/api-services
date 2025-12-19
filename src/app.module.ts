@@ -6,6 +6,7 @@ import { DatabaseConfigService } from './shared/config/database.service';
 import { StaffModule } from './modules/staff/staff.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { SeederModule } from './seeders/seeder.module';
+import { AttendanceModule } from './modules/attendance/attendance.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { SeederModule } from './seeders/seeder.module';
     SeederModule,
     StaffModule,
     AuthModule,
+    AttendanceModule,
   ],
 })
 export class AppModule {}
