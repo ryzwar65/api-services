@@ -21,7 +21,17 @@ export class AttendanceService {
     typeAttendance: string;
   }) {
     const whereFilters: FindOneOptions<Attendance> = {};
-    whereFilters.where = { staff: { id: options.staffId } };
+    whereFilters.where = {
+      dateIn: Between(
+        getStartOfDay(new Date()),
+        getEndOfDay(new Date()),
+      ) as any,
+      dateOut: Between(
+        getStartOfDay(new Date()),
+        getEndOfDay(new Date()),
+      ) as any,
+      staff: { id: options.staffId },
+    };
     const attendance = await Attendance.findOne(whereFilters);
     if (attendance && attendance.dateIn && options.typeAttendance == 'IN')
       AttendanceInAlreadyExistsError();
