@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  hr-api:
+    image: anwar000/hr-api:1.1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hr-klabs
+    ports:
+      - "${PORT:-8010}:8010"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_SSL: ${DB_SSL:-false}
+      PORT: ${PORT:-8010}
+      SECRET_SIGNER: ${SECRET_SIGNER}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-1d}
+      ENABLE_ORM_LOGS: ${ENABLE_ORM_LOGS:-false}

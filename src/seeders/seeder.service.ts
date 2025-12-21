@@ -41,7 +41,13 @@ export class SeederService {
       this.logger.warn('⚠️  Force seeding - clearing existing data...');
 
       // Clear existing data
-      await this.dataSource.getRepository(Staff).clear();
+      await this.dataSource.query(`
+        TRUNCATE TABLE
+          "attendance",
+          "staff"
+        RESTART IDENTITY
+        CASCADE
+      `);
 
       // Jalankan seeder
       await this.staffSeeder.run();

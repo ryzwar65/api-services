@@ -35,8 +35,11 @@ export class AttendanceController {
     @Param('id') id: string,
     @Query(ValidationPipe) options: GetAttendanceDto,
   ) {
-    const attendances = await this.attendanceService.findOne(id, options);
-    return { data: attendances };
+    const { attendances, count, meta } = await this.attendanceService.findOne(
+      id,
+      options,
+    );
+    return { data: attendances, count, meta };
   }
 
   @Patch(':id')

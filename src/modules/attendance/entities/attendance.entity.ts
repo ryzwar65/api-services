@@ -10,6 +10,9 @@ export class Attendance extends BaseEntityWithUUID {
   @Column({ type: 'timestamp', nullable: true })
   dateOut: Date;
 
-  @ManyToOne(() => Staff, (staff) => staff.attendances)
+  @ManyToOne(() => Staff, (staff) => staff.attendances, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
   staff: Staff;
 }

@@ -29,7 +29,10 @@ export class Staff extends BaseEntityWithUUID {
   @Column({ unique: true })
   username: string;
 
-  @OneToMany(() => Attendance, (attendance) => attendance.staff)
+  @OneToMany(() => Attendance, (attendance) => attendance.staff, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
   attendances: Attendance[];
 
   @BeforeInsert()

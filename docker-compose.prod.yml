@@ -1,0 +1,6 @@
+version: '3.8'
+
+services:
+  hr-api:
+    environment:
+      NODE_ENV: production

@@ -6,6 +6,7 @@ import {
   AttendanceInAlreadyExistsError,
   AttendanceOutAlreadyExistsError,
   NoAttendanceFoundError,
+  NoStaffFoundError,
 } from 'src/errors/ResourceError';
 import { GetAttendanceDto } from './dto/get-attendance.dto';
 import { PageMetaDto } from 'src/common/dto/page-meta.dto';
@@ -90,31 +91,40 @@ export class AttendanceService {
     return { attendances: attendanceMap, count, meta };
   }
 
-  async findOne(id: string, options: GetAttendanceDto): Promise<AttendanceDto> {
-    const whereFilters: FindOptionsWhere<Staff> = {};
+  async findOne(
+    id: string,
+    options: GetAttendanceDto,
+  ): Promise<{ attendances: Attendance[]; count: number; meta: PageMetaDto }> {
+    const whereFilters: FindOptionsWhere<Attendance> = {};
     if (options.dateIn) {
       const dateIn = new Date(options.dateIn);
-      if (!whereFilters.attendances) {
-        whereFilters.attendances = {};
-      }
-      (whereFilters.attendances as FindOptionsWhere<Attendance>).dateIn =
-        Between(getStartOfDay(dateIn), getEndOfDay(dateIn)) as any;
+      (whereFilters as FindOptionsWhere<Attendance>).dateIn = Between(
+        getStartOfDay(dateIn),
+        getEndOfDay(dateIn),
+      ) as any;
     }
     if (options.dateOut) {
       const dateOut = new Date(options.dateOut);
-      if (!whereFilters.attendances) {
-        whereFilters.attendances = {};
-      }
-      (whereFilters.attendances as FindOptionsWhere<Attendance>).dateOut =
-        Between(getStartOfDay(dateOut), getEndOfDay(dateOut)) as any;
+      (whereFilters as FindOptionsWhere<Attendance>).dateOut = Between(
+        getStartOfDay(dateOut),
+        getEndOfDay(dateOut),
+      ) as any;
     }
-    whereFilters.id = id;
-    const attendance = await Staff.findOne({
+    if (!whereFilters.staff) {
+      whereFilters.staff = {};
+    }
+    (whereFilters.staff as FindOptionsWhere<Staff>).id = id;
+    const [attendances, count] = await Attendance.findAndCount({
       where: whereFilters,
-      relations: ['attendances'],
+      relations: ['staff'],
     });
-    const attendanceDto = new AttendanceDto(attendance);
-    return attendanceDto;
+
+    const meta = new PageMetaDto({
+      itemCount: count,
+      pageOptionsDto: options,
+    });
+
+    return { attendances, count, meta };
   }
 
   async update(id: string): Promise<AttendanceDto> {

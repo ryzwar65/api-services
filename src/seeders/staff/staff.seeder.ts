@@ -21,7 +21,7 @@ export class StaffSeeder {
       }
       // Create 3 staff members
       const staffMembers: Staff[] = [];
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 20; i++) {
         const firstName = faker.name.firstName();
         const lastName = faker.name.lastName();
         const staff = new Staff();
@@ -30,8 +30,8 @@ export class StaffSeeder {
           Math.floor(1000 + Math.random() * 9000).toString();
         staff.firstName = firstName;
         staff.lastName = lastName;
-        staff.email = faker.internet.email(firstName, lastName );
-        staff.username = faker.internet.userName(firstName, lastName );
+        staff.email = faker.internet.email(firstName, lastName);
+        staff.username = faker.internet.userName(firstName, lastName);
         staff.passwordHash = 'Password@123';
 
         staffMembers.push(staff);
