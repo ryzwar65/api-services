@@ -20,19 +20,25 @@ export class AttendanceService {
     staffId?: string;
     typeAttendance: string;
   }) {
-    const whereFilters: FindOneOptions<Attendance> = {};
-    whereFilters.where = {
-      dateIn: Between(
+    const whereFilters: FindOptionsWhere<Attendance> = {};
+    whereFilters.staff = { id: options.staffId };
+
+    if (options.typeAttendance == 'IN') {
+      whereFilters.dateIn = Between(
         getStartOfDay(new Date()),
         getEndOfDay(new Date()),
-      ) as any,
-      dateOut: Between(
+      ) as any;
+    }
+    if (options.typeAttendance == 'OUT') {
+      whereFilters.dateOut = Between(
         getStartOfDay(new Date()),
         getEndOfDay(new Date()),
-      ) as any,
-      staff: { id: options.staffId },
-    };
-    const attendance = await Attendance.findOne(whereFilters);
+      ) as any;
+    }
+    const attendance = await Attendance.findOne({
+      where: whereFilters,
+      relations: ['staff'],
+    });
     if (attendance && attendance.dateIn && options.typeAttendance == 'IN')
       AttendanceInAlreadyExistsError();
     else if (
